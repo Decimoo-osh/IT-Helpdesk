@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% from 'components/macros.html' import csrf %}
+{% block title %}Create your account{% endblock %}
+{% macro registration_form() %}<section class="registration-card panel">
+<a class="registration-brand" href="{{ url_for('auth.login') }}"><span class="brand-icon"><i class="bi bi-headset"></i></span><strong>CampusDesk</strong></a>
+<h1>Create your account</h1><p class="text-secondary">Register as a student or staff member to request campus support.</p>
+{% if error %}<div class="alert alert-danger" role="alert" id="registration-error">{{ error }}</div>{% endif %}
+<form method="post" {% if error %}aria-describedby="registration-error"{% endif %}>{{ csrf() }}<div class="form-grid">
+{% for name,label,type,maximum in [('first_name','First Name','text',50),('last_name','Last Name','text',50),('email','Email Address','email',254),('identification_number','Student ID or Employee ID','text',50),('department','Department','text',100)] %}
+<div class="field"><label for="{{ name }}">{{ label }}</label><input class="form-control" id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ request.form.get(name,'') }}" required maxlength="{{ maximum }}"></div>{% endfor %}
+<div class="field"><label for="requester_type">Account Type</label><select class="form-select" id="requester_type" name="requester_type" required><option value="">Choose account type</option>{% for type in ['Student','Staff'] %}<option {{ 'selected' if request.form.get('requester_type') == type }}>{{ type }}</option>{% endfor %}</select></div>
+{% for name,label in [('password','Password'),('confirm_password','Confirm Password')] %}<div class="field"><label for="{{ name }}">{{ label }}</label><div class="password-input"><input class="form-control" id="{{ name }}" name="{{ name }}" type="password" minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="password-requirements" required><button class="icon-button" type="button" data-password-toggle="{{ name }}" aria-label="Show {{ label|lower }}"><i class="bi bi-eye"></i></button></div></div>{% endfor %}
+</div><p class="form-text" id="password-requirements">Use 12–128 characters, including uppercase, lowercase, a number and a symbol.</p><p class="form-text">Registration does not verify your institutional identity. Your account is active immediately after successful registration.</p><button class="btn btn-primary w-100" type="submit">Create Account</button></form>
+<p class="text-center mt-4 mb-0">Already have an account? <a href="{{ url_for('auth.login') }}">Sign In</a></p></section>{% endmacro %}
+{% block public %}<main class="registration-layout">{{ registration_form() }}</main>{% endblock %}{% block content %}{{ registration_form() }}{% endblock %}

@@ -1,0 +1,14 @@
+{% from 'components/macros.html' import csrf %}
+<div class="dropdown ticket-actions">
+<button type="button" class="row-menu" data-ticket-menu="ticket-menu-{{ ticket.id }}" aria-haspopup="true" aria-controls="ticket-menu-{{ ticket.id }}" aria-expanded="false" aria-label="Actions for {{ ticket.subject }}"><i class="bi bi-three-dots"></i></button>
+<ul id="ticket-menu-{{ ticket.id }}" class="dropdown-menu dropdown-menu-end ticket-action-menu" aria-label="Ticket actions">
+<li><a class="dropdown-item" href="{{ url_for('tickets.detail', key=ticket.id) }}"><i class="bi bi-eye"></i>View Details</a></li>
+{% if not ticket.archived %}
+{% if g.user.role == 'admin' %}
+<li><a class="dropdown-item" href="{{ url_for('tickets.detail', key=ticket.id) }}#change-priority"><i class="bi bi-flag"></i>Change Priority</a></li>
+<li><a class="dropdown-item" href="{{ url_for('tickets.detail', key=ticket.id) }}#update-status"><i class="bi bi-arrow-repeat"></i>Update Status</a></li>
+{% elif ticket.status == 'Resolved' and ticket.requester_id == g.user.id %}
+<li><a class="dropdown-item" href="{{ url_for('tickets.detail', key=ticket.id) }}#update-status"><i class="bi bi-arrow-repeat"></i>Update Status</a></li>
+{% endif %}
+{% if g.user.role == 'admin' and ticket.status in ['Resolved','Closed'] %}<li><hr class="dropdown-divider"></li><li><form method="post" action="{{ url_for('tickets.detail', key=ticket.id) }}" data-confirm="Archive this completed ticket? It will become read-only.">{{ csrf() }}<input type="hidden" name="action" value="archive"><input type="hidden" name="version" value="{{ ticket.version }}"><button type="submit" class="dropdown-item text-danger"><i class="bi bi-archive"></i>Archive Ticket</button></form></li>{% endif %}
+{% endif %}</ul></div>

@@ -1,0 +1,42 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+.venv310/
+venv/
+.python/
+.uv-cache/
+
+# Python cache and testing
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local database and uploaded files
+instance/
+backend/instance/
+uploads/
+
+# Temporary files and logs
+*.tmp
+*.log
+
+# Google Cloud credentials
+credentials.json
+service-account*.json
+*-credentials.json
+application_default_credentials.json
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

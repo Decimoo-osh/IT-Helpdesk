@@ -1,0 +1,26 @@
+[Unit]
+Description=CampusDesk IT Helpdesk
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=helpdesk
+Group=helpdesk
+WorkingDirectory=/opt/campus-helpdesk
+EnvironmentFile=/etc/campus-helpdesk.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/campus-helpdesk/.venv/bin/gunicorn --workers 2 --worker-class sync --bind 127.0.0.1:8000 --timeout 60 --access-logfile - --error-logfile - backend.app:app
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/campus-helpdesk/backend/instance
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

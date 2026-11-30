@@ -1,0 +1,5 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro badge(value) %}<span class="tag tag-{{ value|lower|replace(' ', '-') }}">{{ value }}</span>{% endmacro %}
+{% macro field(name, label, value='', type='text', required=true, maxlength=200) %}<div class="field"><label for="{{ name }}">{{ label }}</label><input class="form-control" id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ request.form.get(name, value or '') }}" maxlength="{{ maxlength }}" {% if required %}required{% endif %}></div>{% endmacro %}
+{% macro empty(title='No tickets yet', detail='New requests will appear here.') %}<div class="empty"><i class="bi bi-inbox"></i><h3>{{ title }}</h3><p>{{ detail }}</p></div>{% endmacro %}
+{% macro stat(label, value, icon='ticket-perforated', color='blue') %}<article class="metric"><span class="metric-icon {{ color }}"><i class="bi bi-{{ icon }}"></i></span><div><span class="metric-label">{{ label }}</span><strong>{{ value }}</strong></div></article>{% endmacro %}

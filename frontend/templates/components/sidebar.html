@@ -1,0 +1,13 @@
+<a href="#main-content" class="skip-link">Skip to content</a>
+<aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="navigation" aria-label="Main navigation"><a class="brand" href="{{ url_for('main.dashboard') }}"><span class="brand-icon"><i class="bi bi-headset"></i></span><span class="brand-copy"><strong>CampusDesk</strong><small>IT Helpdesk & Maintenance</small></span></a>
+<nav><a class="nav-item {{ 'active' if request.endpoint == 'main.dashboard' }}" href="{{ url_for('main.dashboard') }}"><i class="bi bi-house-door"></i><span>Dashboard</span></a>
+{% if g.user.role == 'admin' %}
+<a class="nav-item {{ 'active' if request.blueprint == 'tickets' }}" href="{{ url_for('tickets.listing') }}"><i class="bi bi-ticket-perforated"></i><span>All Tickets</span></a>
+{% for endpoint, label, icon in [('admin.categories','Categories','layers'),('admin.reports','Reports','bar-chart-line'),('admin.audit_logs','Activity Logs','file-earmark-text'),('admin.settings','Settings','gear')] %}<a class="nav-item {{ 'active' if request.endpoint == endpoint }}" href="{{ url_for(endpoint) }}"><i class="bi bi-{{ icon }}"></i><span>{{ label }}</span></a>{% endfor %}
+{% else %}
+<a class="nav-item {{ 'active' if request.endpoint == 'tickets.submit' }}" href="{{ url_for('tickets.submit') }}"><i class="bi bi-plus-circle"></i><span>Submit Ticket</span></a>
+<a class="nav-item {{ 'active' if request.endpoint == 'main.my_tickets' or (request.endpoint == 'tickets.detail' and ticket is defined and ticket.status != 'Closed') }}" href="{{ url_for('main.my_tickets') }}"><i class="bi bi-ticket-perforated"></i><span>My Tickets</span></a>
+<a class="nav-item {{ 'active' if request.endpoint == 'main.ticket_history' or (request.endpoint == 'tickets.detail' and ticket is defined and ticket.status == 'Closed') }}" href="{{ url_for('main.ticket_history') }}"><i class="bi bi-clock-history"></i><span>Ticket History</span></a>
+<a class="nav-item {{ 'active' if request.endpoint == 'main.notifications' }}" href="{{ url_for('main.notifications') }}"><i class="bi bi-bell"></i><span>Notifications</span></a>
+{% endif %}</nav>
+<a class="nav-item help-link" href="{{ url_for('main.help_page') }}"><i class="bi bi-question-circle"></i><span>Help & Support</span></a></aside>

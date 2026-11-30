@@ -1,0 +1,7 @@
+<form method="get" class="filter-toolbar" role="search">
+<div class="field"><label for="q">Exact subject or ticket reference</label><input class="form-control" id="q" name="q" value="{{ request.args.get('q','') }}" maxlength="160" placeholder="Search your tickets"></div>
+{% if not history_view %}<div class="field"><label for="status">Status</label><select class="form-select" name="status" id="status"><option value="">All active statuses</option>{% for value in active_statuses %}<option {{ 'selected' if request.args.get('status') == value }}>{{ value }}</option>{% endfor %}</select></div>{% endif %}
+<div class="field"><label for="category_id">Category</label><select class="form-select" id="category_id" name="category_id"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.id }}" {{ 'selected' if request.args.get('category_id') == category.id }}>{{ category.name }}</option>{% endfor %}</select></div>
+{% if history_view %}{% for key,label in [('date_from','Submitted from'),('date_to','Submitted through')] %}<div class="field"><label for="{{ key }}">{{ label }} (UTC)</label><input class="form-control" type="date" id="{{ key }}" name="{{ key }}" value="{{ request.args.get(key,'') }}"></div>{% endfor %}{% endif %}
+<div class="filter-actions"><button type="submit" class="btn btn-primary">Apply Filters</button><a class="btn btn-outline-secondary" href="{{ url_for('main.ticket_history' if history_view else 'main.my_tickets') }}">Clear Filters</a></div>
+</form>

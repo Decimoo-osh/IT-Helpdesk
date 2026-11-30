@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Ticket History{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="mb-3"><a href="{{ url_for('main.dashboard') }}">Dashboard</a> / <span aria-current="page">Ticket History</span></nav>
+<div class="page-heading"><div><h1>Ticket History</h1><p>Review your previous support requests and their resolutions.</p><p class="mt-2">{{ completed_total }} completed tickets · {{ total }} matching filters</p></div><a class="btn btn-outline-primary" href="{{ url_for('main.my_tickets') }}">View My Tickets</a></div>
+<section class="panel table-panel">{% include 'user/ticket_filters.html' %}{% include 'user/ticket_table.html' %}{% include 'components/pagination.html' %}</section>
+{% endblock %}

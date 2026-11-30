@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}My Tickets{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="mb-3"><a href="{{ url_for('main.dashboard') }}">Dashboard</a> / <span aria-current="page">My Tickets</span></nav>
+<div class="page-heading"><div><h1>My Tickets</h1><p>Track your active requests and confirm resolved issues. {{ total }} matching tickets.</p></div><a class="btn btn-primary" href="{{ url_for('tickets.submit') }}">Submit New Ticket</a></div>
+<section class="panel table-panel">{% include 'user/ticket_filters.html' %}{% include 'user/ticket_table.html' %}{% include 'components/pagination.html' %}</section>
+{% endblock %}

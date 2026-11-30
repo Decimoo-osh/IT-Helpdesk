@@ -1,0 +1,92 @@
+# Created source files
+
+The workspace was empty; no existing application files were overwritten.
+
+```text
+.env.example
+.gitignore
+README.md
+app.py
+config.py
+local_store.py
+requirements.txt
+setup.sh
+helpdesk.service
+nginx-helpdesk.conf
+docs/
+  ARCHITECTURE.md
+  DEPLOYMENT.md
+  FILES.md
+  TESTING.md
+  VALIDATION.md
+routes/
+  __init__.py
+  auth.py
+  admin.py
+  tickets.py
+  user.py
+  technician.py
+services/
+  __init__.py
+  firestore_service.py
+  storage_service.py
+  notification_service.py
+  ticket_service.py
+  user_service.py
+utils/
+  __init__.py
+  decorators.py
+  validators.py
+  security.py
+  helpers.py
+templates/
+  base.html
+  dashboard.html
+  profile.html
+  notifications.html
+  help.html
+  components/
+    macros.html
+    sidebar.html
+    navbar.html
+    flash_messages.html
+    pagination.html
+    filters.html
+    ticket_table.html
+    ticket_actions.html
+    upload.html
+  auth/
+    login.html
+    register.html
+    change_password.html
+  admin/
+    categories.html
+    reports.html
+    audit_logs.html
+    settings.html
+  user/
+    dashboard.html
+    my_tickets.html
+    ticket_history.html
+    ticket_filters.html
+    ticket_table.html
+    submit.html
+  tickets/
+    list.html
+    detail.html
+  errors/
+    error.html
+static/
+  css/style.css
+  js/main.js
+tests/
+  __init__.py
+  test_system.py
+  test_registration.py
+  test_user_navigation.py
+  test_firestore_adapter.py
+```
+
+Administrator and technician dashboards/lists share permission-scoped templates and controllers. Normal users have dedicated dashboard, My Tickets and Ticket History templates and routes, while ticket details and mutations retain shared authorization checks. Reusable badge/stat/form macros replace redundant individual component templates; one branded error template handles the required status codes. `routes/technician.py` explains the shared-controller approach.
+
+Ignored local tooling: `.venv` (Python 3.12), `.venv310` (Python 3.10), `.python`, `.uv-cache`, compiled Python caches, and `instance` test scratch space. These are not deployment source and must not be uploaded to the VM.

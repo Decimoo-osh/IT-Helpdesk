@@ -1,0 +1,1 @@
+<nav class="pagination-bar" aria-label="Pagination">{% if request.args.get('after') %}<a class="btn btn-outline-secondary" href="{{ page_url(after=None) }}">First page</a>{% endif %}{% if next_cursor %}<a class="btn btn-outline-primary" href="{{ page_url(after=next_cursor) }}">Next page</a>{% endif %}</nav>

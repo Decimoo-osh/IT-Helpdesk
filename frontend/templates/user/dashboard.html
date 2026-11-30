@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% from 'components/macros.html' import stat, empty %}
+{% block content %}
+<div class="page-heading"><div><h1>Welcome back, {{ g.user.full_name.split()[0] }}!</h1><p>Submit and track your campus support requests.</p></div><div class="date-chip"><i class="bi bi-calendar4-week" aria-hidden="true"></i>{{ today }}</div></div>
+<div class="mb-4"><a class="btn btn-primary" href="{{ url_for('tickets.submit') }}"><i class="bi bi-plus-lg" aria-hidden="true"></i>Submit New Ticket</a></div>
+<section aria-labelledby="support-overview-title" id="support-overview"><h2 id="support-overview-title" class="mb-3">Your Support Overview</h2><div class="metrics-grid four">
+{{ stat('Total Submitted', total) }}{{ stat('Pending Tickets', counts.Open + counts.Reopened, 'hourglass', 'sky') }}{{ stat('In Progress', counts['In Progress'], 'arrow-repeat', 'amber') }}{{ stat('Resolved Tickets', counts.Resolved, 'check-circle', 'green') }}
+</div></section>
+<div class="heading-actions mb-4"><a class="btn btn-outline-primary" href="{{ url_for('main.my_tickets') }}">View My Tickets</a><a class="btn btn-outline-secondary" href="{{ url_for('main.ticket_history') }}">View Ticket History</a></div>
+<section class="panel table-panel mb-4"><div class="panel-heading"><h2><i class="bi bi-ticket-perforated" aria-hidden="true"></i>Recent Tickets</h2><a class="btn btn-outline-primary btn-sm" href="{{ url_for('main.my_tickets') }}">View My Tickets</a></div>{% include 'user/ticket_table.html' %}</section>
+<section class="panel"><div class="panel-heading"><h2><i class="bi bi-bell" aria-hidden="true"></i>Recent Notifications</h2><a href="{{ url_for('main.notifications') }}">View All Notifications</a></div>{% for note in recent_notifications %}<article class="notification-row"><div><a href="{{ url_for('tickets.detail', key=note.ticket_id) }}">{{ note.title }}</a><p>{{ note.message }}</p><small>{{ note.created_at|date }}</small></div></article>{% else %}{{ empty('No notifications yet','Ticket updates will appear here.') }}{% endfor %}</section>
+{% endblock %}
