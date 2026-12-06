@@ -121,3 +121,18 @@ Normal users have separate **My Tickets** (`/user/tickets`) and **Ticket History
 Visit `/register` or choose **Create an Account** on the login page. Required fields are first/last name, email, Student/Staff account type, identification number, department and matching strong passwords. Both account types become active requesters immediately. Public role/activation values are ignored. Set `REGISTRATION_EMAIL_DOMAINS=ua.edu.ph` (or a comma-separated list) to restrict exact email domains; blank allows any domain. This does not verify institutional identity.
 
 Use `flask --app app init-admin` once and `flask --app app create-technician` for IT support. Both prompt for passwords without echoing them. Existing accounts and ticket assignments are preserved. User-management website routes and templates have been removed. See [change notes and validation](docs/ADMIN_SIMPLIFICATION.md).
+
+## Required Firestore Indexes
+
+Create the following indexes in the (default) Firestore database
+before using CampusDesk.
+
+| Collection | Field | Order | Query Scope |
+|---|---|---|---|
+| `categories` | `__name__` | Descending | Collection |
+| `audit_logs` | `__name__` | Descending | Collection |
+
+These indexes are required by the application's database queries.
+Missing indexes may cause HTTP 500 errors.
+
+Wait until both indexes are ready before testing the application.
