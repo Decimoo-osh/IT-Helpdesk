@@ -49,7 +49,13 @@ set +a
 cd "$APP_DIR"
 "$APP_DIR/.venv/bin/python" -c 'from backend.app import app; app.extensions["store"].count("categories")'
 install -m 0644 "$APP_DIR/deployment/helpdesk.service" /etc/systemd/system/helpdesk.service
-install -m 0644 "$APP_DIR/deployment/nginx-helpdesk.conf" /etc/nginx/sites-available/campus-helpdesk
+# Install Nginx configuration only on first deployment.
+# Preserve existing HTTPS configuration during updates.
+if [[ ! -f /etc/nginx/sites-available/campus-helpdesk ]]; then
+    install -m 0644 "$APP_DIR/deployment/nginx-helpdesk.conf" /etc/nginx/sites-available/campus-helpdesk
+else
+    echo "Preserving existing Nginx configuration."
+fi
 ln -sfn /etc/nginx/sites-available/campus-helpdesk /etc/nginx/sites-enabled/campus-helpdesk
 if [[ -L /etc/nginx/sites-enabled/default ]]; then unlink /etc/nginx/sites-enabled/default; fi
 nginx -t
