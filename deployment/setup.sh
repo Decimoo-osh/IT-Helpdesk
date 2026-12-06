@@ -21,7 +21,11 @@ python3.10 -m venv "$APP_DIR/.venv"
 chown -R root:helpdesk "$APP_DIR"
 chmod -R u=rwX,g=rX,o= "$APP_DIR"
 chmod 0755 "$APP_DIR"
+
+# Allow Nginx to access frontend static assets.
+chmod 0755 "$APP_DIR/frontend"
 chmod -R a+rX "$APP_DIR/frontend/static"
+
 install -d -o helpdesk -g helpdesk -m 0700 "$APP_DIR/backend/instance"
 if [[ ! -e /swapfile ]]; then
     fallocate -l 1G /swapfile
